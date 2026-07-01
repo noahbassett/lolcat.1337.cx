@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOLCAT'S WEB!!</title>
+
+<style>
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: url("https://blob.gifcities.org/gifcities/YSLE4CA24HOHTJOYG63AELXO4NPASV47.gif") repeat;
+    animation: scrollbg 15s linear infinite;
+    font-family: "Comic Sans MS", cursive;
+    text-align: center;
+}
+
+@keyframes scrollbg {
+    from { background-position: 0 0; }
+    to { background-position: 512px 512px; }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    margin: 30px 0;
+}
+
+.draggable {
+    cursor: move;
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+}
+
+p {
+    font-size: 20px;
+    text-shadow: 2px 2px blue;
+}
+
+marquee {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <marquee>
+        WELCOME TO LOLCAT'S WEB!!
+    </marquee>
+
+    <section>
+        <marquee direction="up" height="120">
+            Q: why should i stay?<br><br>
+            A: WE R COOL AS HECK DAWG!<br><br>
+            uhhh, yeah?!?!?!!!
+        </marquee>
+    </section>
+
+    <section>
+        <img
+            class="draggable"
+            src="https://blob.gifcities.org/gifcities/OYGK34JNJTQNZFWCHZWO2ILCNNQBNL4K.gif"
+            draggable="false"
+            alt="Kitty Clock">
+
+        <p>TICK TOCK! The kitty clock is draggable btw :P</p>
+    </section>
+
+    <marquee>
+        I AM LOLCAT, FEEL MY RAGE!!!
+    </marquee>
+
+    <section>
+        <img
+            src="https://blob.gifcities.org/gifcities/DQNZRD7NDEVCOF5LAWE6DB6JGR6O23WH.gif"
+            alt="Kitty!"
+            width="200"
+            height="200">
+    </section>
+
+	<section>
+        <img
+            src="https://i.makeagif.com/media/6-11-2015/TfCqwD.gif"
+            alt="minecrtaft:B!"
+            width="200"
+            height="200">
+        
+        
+        <p>I am a bit of a minecraft pro too btw!</p>
+        <p>sometimes i dream of cheese and lettace in a burger!</p>
+        
+        <img
+            src="https://blob.gifcities.org/gifcities/3X2CFE24KDZ2YZVEYXQNAYDOKD4E4CJC.gif"
+            alt="burger gif!!!!1!"
+            width="200"
+            height="200">
+    </section>
+</div>
+
+<script>
+document.querySelectorAll(".draggable").forEach(img => {
+
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    img.addEventListener("mousedown", e => {
+        dragging = true;
+
+        offsetX = e.clientX - img.offsetLeft;
+        offsetY = e.clientY - img.offsetTop;
+
+        img.style.position = "absolute";
+        img.style.zIndex = "9999";
+    });
+
+    document.addEventListener("mousemove", e => {
+        if (!dragging) return;
+
+        img.style.left = (e.clientX - offsetX) + "px";
+        img.style.top = (e.clientY - offsetY) + "px";
+    });
+
+    document.addEventListener("mouseup", () => {
+        dragging = false;
+    });
+
+});
+</script>
+
+</body>
+</html>
